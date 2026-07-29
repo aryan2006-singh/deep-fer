@@ -6,6 +6,3 @@ services:
     dockerContext: .
     plan: free
     healthCheckPath: /api/health
-    envVars:
-      - key: PORT
-        value: 8000
