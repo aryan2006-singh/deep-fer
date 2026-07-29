@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DeepFER — Facial Emotion Recognition</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div>
+        <h1>DeepFER</h1>
+        <p>Facial Emotion Recognition Using Deep Learning</p>
+      </div>
+    </div>
+    <div class="status" id="apiStatus">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Checking API…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel input-panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="webcam">Webcam</button>
+        <button class="tab" data-tab="upload">Upload Image</button>
+      </div>
+
+      <div class="tab-content" id="webcamTab">
+        <div class="video-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+        </div>
+        <div class="controls">
+          <button id="startCam" class="btn primary">Start Camera</button>
+          <button id="captureBtn" class="btn" disabled>Capture &amp; Analyze</button>
+        </div>
+      </div>
+
+      <div class="tab-content hidden" id="uploadTab">
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <span id="dropzoneText">Click or drag an image here</span>
+        </label>
+        <img id="previewImg" class="preview hidden" alt="preview" />
+        <div class="controls">
+          <button id="analyzeUploadBtn" class="btn primary" disabled>Analyze Image</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <h2>Results</h2>
+      <div id="emptyState" class="empty-state">
+        Run a capture or upload an image to see the predicted emotion.
+      </div>
+
+      <div id="resultBlock" class="hidden">
+        <div class="dominant-emotion">
+          <div class="emoji" id="dominantEmoji">😐</div>
+          <div>
+            <div class="label" id="dominantLabel">neutral</div>
+            <div class="sub" id="dominantScore">0%</div>
+          </div>
+        </div>
+
+        <div class="bars" id="bars"></div>
+
+        <div class="meta">
+          <span id="facesDetected"></span>
+          <span id="latency"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>DeepFER — CNN-based facial emotion recognition (7 classes: angry, disgust, fear, happy, sad, surprise, neutral). FastAPI backend + vanilla JS frontend.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

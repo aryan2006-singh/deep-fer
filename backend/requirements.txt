@@ -1,0 +1,6 @@
+fastapi==0.140.13
+uvicorn[standard]==0.51.0
+python-multipart==0.0.32
+opencv-python-headless==4.10.0.84
+numpy>=2
+ai-edge-litert>=2.1
