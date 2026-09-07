@@ -48,13 +48,13 @@ bash run.sh
 ```
 
 This creates a virtual environment, installs dependencies, and starts the
-API + frontend together at **http://localhost:8000**. Open that URL in a
+API + frontend together at **https://deep-fer.onrender.com**. Open that URL in a
 browser — the frontend is served directly by the backend.
 
 To run the frontend separately (e.g. for a plain static file server), just
 start the backend on port 8000 and open `frontend/index.html` in a browser;
 `script.js` auto-detects the API origin, falling back to
-`http://localhost:8000` when opened as a local file.
+`https://deep-fer.onrender.com` when opened as a local file.
 
 ## API reference
 
